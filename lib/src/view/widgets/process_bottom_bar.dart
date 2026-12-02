@@ -8,6 +8,10 @@ import 'custom_button.dart';
 
 const _buttonWidth = 135.0;
 
+// Hauteur commune : sans elle, le bouton plein prend le padding du thème
+// de l'app et dépasse les boutons texte.
+const _buttonHeight = 40.0;
+
 class ProcessBottomBar extends StatelessWidget {
   final int index;
   final PageController controller;
@@ -51,6 +55,7 @@ class ProcessBottomBar extends StatelessWidget {
                 : CustomButton(
                     type: CustomButtonType.flat,
                     width: _buttonWidth,
+                    height: _buttonHeight,
                     label: BasicoLocalizations.of(context)!.previous,
                     onPressed: backwardPossible
                         ? () {
@@ -69,12 +74,14 @@ class ProcessBottomBar extends StatelessWidget {
                 ? CustomButton(
                     loading: loading,
                     width: _buttonWidth,
+                    height: _buttonHeight,
                     label: completionLabel,
                     onPressed: forwardPossible ? onCompleted : null,
                   )
                 : CustomButton(
                     type: CustomButtonType.flat,
                     width: _buttonWidth,
+                    height: _buttonHeight,
                     label: BasicoLocalizations.of(context)!.next,
                     onPressed: forwardPossible
                         ? () {

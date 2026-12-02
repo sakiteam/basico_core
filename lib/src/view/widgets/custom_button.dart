@@ -60,9 +60,17 @@ class CustomButton extends StatelessWidget {
                   if (icon != null) Icon(icon, size: iconSize),
                   (label == null
                       ? const SizedBox()
-                      : Text(
-                          label!.toUpperCase(),
-                          style: labelStyle ?? const TextStyle(fontSize: 13),
+                      // Largeur imposée trop étroite : le libellé rétrécit
+                      // au lieu de déborder.
+                      : Flexible(
+                          child: FittedBox(
+                            fit: BoxFit.scaleDown,
+                            child: Text(
+                              label!.toUpperCase(),
+                              style:
+                                  labelStyle ?? const TextStyle(fontSize: 13),
+                            ),
+                          ),
                         )),
                 ],
               ));
@@ -70,6 +78,12 @@ class CustomButton extends StatelessWidget {
     final finalHeight = kIsWeb ? (height ?? 40) : height;
 
     final finalOnPressed = loading ? null : onPressed;
+
+    // Padding identique pour les trois types : sans ça, le bouton plein prend
+    // le padding vertical du thème de l'app et devient plus haut que les
+    // boutons texte et contour.
+    final finalPadding =
+        padding ?? const EdgeInsets.symmetric(horizontal: 16);
 
     final finalShape =
         shape ??
@@ -90,7 +104,7 @@ class CustomButton extends StatelessWidget {
               foregroundColor: foregroundColor,
               tapTargetSize: MaterialTapTargetSize.shrinkWrap,
               shape: finalShape,
-              padding: padding,
+              padding: finalPadding,
             ),
             child: finalChild,
           ),
@@ -111,7 +125,7 @@ class CustomButton extends StatelessWidget {
                 color: foregroundColor ?? Theme.of(context).primaryColor,
               ),
               shape: finalShape,
-              padding: padding,
+              padding: finalPadding,
             ),
             child: finalChild,
           ),
@@ -130,7 +144,7 @@ class CustomButton extends StatelessWidget {
               tapTargetSize: MaterialTapTargetSize.shrinkWrap,
               shape: finalShape,
               elevation: 0,
-              padding: padding,
+              padding: finalPadding,
             ),
             child: finalChild,
           ),
