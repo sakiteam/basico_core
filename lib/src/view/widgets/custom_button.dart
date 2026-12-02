@@ -1,6 +1,6 @@
 import 'package:basico_core/basico_core.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 enum CustomButtonType { flat, elevated, outlined }
 

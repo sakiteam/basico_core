@@ -2,7 +2,7 @@ import 'package:basico_core/src/data/utilities/poster_utility.dart';
 import 'package:basico_core/src/view/widgets/custom_app_bar.dart';
 import 'package:basico_core/src/view/widgets/poster.dart';
 import 'package:basico_core/src/view/widgets/process_bottom_bar.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:basico_core/l10n/basico_localizations.dart';
 
 import '../../logic/utils/navigation_utils.dart';

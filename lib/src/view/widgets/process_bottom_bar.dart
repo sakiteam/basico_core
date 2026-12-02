@@ -1,5 +1,5 @@
 import 'package:basico_core/src/view/widgets/custom_page_indicator.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../logic/utils/spacing_utils.dart';
 import 'package:basico_core/l10n/basico_localizations.dart';

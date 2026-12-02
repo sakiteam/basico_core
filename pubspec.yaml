@@ -23,6 +23,7 @@ dependencies:
   smooth_page_indicator: ^2.0.1
   url_launcher: ^6.3.2
   defer_pointer: ^0.0.2
+  material_ui: any
 
 dev_dependencies:
   flutter_test:

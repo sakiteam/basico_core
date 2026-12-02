@@ -1,7 +1,7 @@
 import 'package:basico_core/src/logic/services/local_storage_service.dart';
 import 'package:basico_core/src/view/widgets/custom_sheet.dart';
 import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:basico_core/l10n/basico_localizations.dart';
